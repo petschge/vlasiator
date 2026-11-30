@@ -746,6 +746,11 @@ if show_warm_parallel:
     kwh = kkin[kkin >= k_start]
     wRlf_warm = track_roots(lambda om, k: D_parallel(om, k, +1), kwh,
                             cold_root(kR_cold, 0.01*Wce, 0.9999*Wce, kwh[0]), wpe) if len(kwh) else np.array([])
+    # low-frequency L (ion cyclotron branch, below W_ci): on a finer grid, since it bends over within a few d_i^-1;
+    # tracking stops where ion cyclotron damping exceeds half the frequency
+    klf = np.linspace(kkin[0], kkin[-1], 4000)
+    wLlf_warm = track_roots(lambda om, k: D_parallel(om, k, -1), klf,
+                            cold_root(kL_cold, 1e-4*Wci, 0.9999*Wci, klf[0]), Wci)
 
 # The shape of these fields is: time, space, field component (including left and right handed)
 if have_B:
@@ -1112,7 +1117,7 @@ for variablecode,variable in variables.items():
             plt.plot(-kkin*lengthnorm, wLangmuir.real/freqnorm, color="orange", linestyle="-", linewidth=0.8)
         if show_warm_parallel:
             for kk, ww, col, lab in ((kkin, wRhf_warm, "green", "R warm"), (kwh, wRlf_warm, "green", None),
-                                     (kkin, wLhf_warm, "red", "L warm")):
+                                     (kkin, wLhf_warm, "red", "L warm"), (klf, wLlf_warm, "red", None)):
                 if len(kk):
                     plt.plot( kk*lengthnorm, ww.real/freqnorm, color=col, linestyle="-", linewidth=0.8, label=lab)
                     plt.plot(-kk*lengthnorm, ww.real/freqnorm, color=col, linestyle="-", linewidth=0.8)
