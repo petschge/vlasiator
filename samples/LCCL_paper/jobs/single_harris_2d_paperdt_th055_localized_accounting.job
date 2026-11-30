@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=single_harris_2d_paperdt_th055_localized_accounting
+#SBATCH --time=8:00:00
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# GEM as the paper's run (Eq. 45) with the energy budget: source of the P_z drift and the energy gain (todo in Sec. sec:reconnection).
+# Size: 8704 cells, 2000 steps, about 1189 velocity blocks per cell (all species); estimated 1.2 node-hours
+# of Vlasov work, 0.7 h on 2 node(s) with output, plus about 0.1 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run single_harris_2d_paperdt_th055_localized_accounting single_harris_2d_paperdt_th055_localized_accounting
+run_vlasiator
+gem_plots
+standard_reports
+finish

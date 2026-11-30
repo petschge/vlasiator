@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=k8b_strong_n1
+#SBATCH --time=4:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# Strong scaling of K8b (2732 cells, 2000 steps) on 1 node(s); run 3 times by rerun.sh (REP=1..3).
+# Size: 2732 cells, 2000 steps, about 4742 velocity blocks per cell (all species); estimated 2.1 node-hours
+# of Vlasov work, 2.2 h on 1 node(s) with output.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run k8b_strong_n1_r${REP:-1} k8b_scaling_2732
+export PHIPROF_PRINTS=groups,full    # complete timer table for lccl_phiprof_breakdown.py
+run_vlasiator
+standard_reports
+finish

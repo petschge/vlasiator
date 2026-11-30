@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test7_seed_velocity_noise
+#SBATCH --time=14:00:00
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# K7 with ion velocity-space noise a = 0.1: ion Bernstein bands in E_x (Sec. sec:k7); first cost breakdown (Sec. sec:breakdown).
+# Size: 194 cells, 61171 steps, about 4822 velocity blocks per cell (all species); estimated 4.0 node-hours
+# of Vlasov work, 5.2 h on 2 node(s) with output, plus about 0.5 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test7_seed_velocity_noise hydrogen_test7_seed_velocity_noise
+run_vlasiator
+disp ibw --freqnorm Wci --lengthnorm ri --wmax 12 --ion-bernstein
+python3 "$WP/analysis/mode_growth.py" . --wpe 1.0e9 --wci 1.1675e5 > plots/mode_growth.txt 2>&1
+standard_reports
+finish

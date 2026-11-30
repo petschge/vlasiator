@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH --job-name=k7_vdf_compare
+#SBATCH --time=1:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# Compares the distributions of the two short K7 runs (vdf_compare.py; Sec. sec:k7).
+# Analysis only; rerun.sh submits it after the runs it reads.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+analysis_dir k7_vdf_compare
+python3 "$WP/analysis/vdf_compare.py" "$RUNS/hydrogen_test7_short_vdf_theta050" "$RUNS/hydrogen_test7_short_vdf_theta055" --plot plots/vdf_compare.png > plots/vdf_compare.txt 2>&1

@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test1_EMmode_tierU_theta0.5_consistent
+#SBATCH --time=2:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# As hydrogen_test1_EMmode_tierU_theta0.5.cfg with the consistent Gauss correction (todo in Sec. sec:discretedisp: tests in the other K runs).
+# Size: 512 cells, 2000 steps, about 4573 velocity blocks per cell (all species); estimated 0.2 node-hours
+# of Vlasov work, 0.6 h on 1 node(s) with output, plus about 0.2 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test1_EMmode_tierU_theta0.5_consistent hydrogen_test1_EMmode_tierU_theta0.5_consistent
+run_vlasiator
+disp grid --figsize 6.4 4 --freqnorm dt --lengthnorm dx --kmax 1 --wmax 1 --cbrange 18
+disp phys --figsize 6.4 4 --freqnorm wpe --lengthnorm lD --kmax 0.0375 --wmax 0.785 --cbrange 14
+standard_reports
+finish

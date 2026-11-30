@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test2_LRmode_tierU_theta0.5_matched
+#SBATCH --time=2:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# K2, tier U, theta = 1/2 with the matched current prediction (Fig. fig:tierU e).
+# Size: 512 cells, 2000 steps, about 4573 velocity blocks per cell (all species); estimated 0.3 node-hours
+# of Vlasov work, 0.8 h on 1 node(s) with output, plus about 0.1 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test2_LRmode_tierU_theta0.5_matched hydrogen_test2_LRmode_tierU_theta0.5_matched
+run_vlasiator
+disp phys --figsize 6.4 4 --freqnorm wpe --lengthnorm lD --kmax 0.0375 --wmax 0.785 --cbrange 14 --panel-label "(e)"
+standard_reports
+finish

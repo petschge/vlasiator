@@ -1,0 +1,18 @@
+#!/bin/bash
+#SBATCH --job-name=landau_damping_theta_0.5_1
+#SBATCH --time=1:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# Landau damping with the Gauss correction, theta = 0.5 (Fig. fig:landau).
+# Size: 64 cells, 1222 steps, about 1412 velocity blocks per cell (all species); estimated 0.0 node-hours
+# of Vlasov work, 0.1 h on 1 node(s) with output.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run landau_damping_theta_0.5_1 landau_damping_theta_0.5_1
+run_vlasiator
+standard_reports
+finish

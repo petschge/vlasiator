@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test3_Xmode_tierC
+#SBATCH --time=1:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# K3 and K5, tier C (Fig. fig:tierC c and e, Table tab:cutoffsC).
+# Size: 640 cells, 667 steps, about 4573 velocity blocks per cell (all species); estimated 0.1 node-hours
+# of Vlasov work, 0.2 h on 1 node(s) with output, plus about 0.3 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test3_Xmode_tierC hydrogen_test3_Xmode_tierC
+run_vlasiator
+disp zoom --figsize 6.4 4 --freqnorm wpe --lengthnorm lD --kmax 0.15 --wmax 8 --cbrange 14 --elec-bernstein --panel-label "(c)"
+disp bernstein --figsize 6.4 4 --freqnorm wpe --lengthnorm re --kmax 0.95 --wmax 5 --cbrange 14 --elec-bernstein --panel-label "(e)"
+cutoffs cutoffs
+standard_reports
+finish

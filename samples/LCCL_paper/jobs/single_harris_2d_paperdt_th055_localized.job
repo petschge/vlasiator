@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=single_harris_2d_paperdt_th055_localized
+#SBATCH --time=8:00:00
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# GEM reconnection as Liu et al. Sec. 5.4 (Figs. fig:gemflux, fig:gem-hall, fig:gem-jz).
+# Size: 8704 cells, 2000 steps, about 1189 velocity blocks per cell (all species); estimated 1.0 node-hours
+# of Vlasov work, 0.6 h on 2 node(s) with output, plus about 0.1 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run single_harris_2d_paperdt_th055_localized single_harris_2d_paperdt_th055_localized
+run_vlasiator
+gem_plots
+standard_reports
+finish

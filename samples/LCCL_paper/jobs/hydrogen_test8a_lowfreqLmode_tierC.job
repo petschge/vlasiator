@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test8a_lowfreqLmode_tierC
+#SBATCH --time=10:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# K8a at 4 lambda_D and w_pe dt = 0.5: fails after 259 steps (Sec. sec:k8).
+# Size: 2732 cells, 8000 steps, about 4573 velocity blocks per cell (all species); estimated 3.5 node-hours
+# of Vlasov work, 4.0 h on 1 node(s) with output, plus about 0.1 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test8a_lowfreqLmode_tierC hydrogen_test8a_lowfreqLmode_tierC
+run_vlasiator
+python3 "$WP/analysis/mode_growth.py" . --wpe 1.0e9 > plots/mode_growth.txt 2>&1
+standard_reports
+finish

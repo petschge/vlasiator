@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test8b_lowfreqLmode_tierU_dx40_production
+#SBATCH --time=1-20:30:00
+#SBATCH --nodes=4
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# K8b production run, tier U (Fig. fig:k8b-tierU, cost breakdown of Sec. sec:breakdown).
+# Size: 2732 cells, 79983 steps, about 4742 velocity blocks per cell (all species); estimated 92.9 node-hours
+# of Vlasov work, 26.6 h on 4 node(s) with output, plus about 0.8 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test8b_lowfreqLmode_tierU_dx40_production hydrogen_test8b_lowfreqLmode_tierU_dx40_production
+run_vlasiator
+disp left --freqnorm Wci --lengthnorm di --kmax 1 --wmax 1.5 --panel-label "(a)"
+disp right --freqnorm Wci --lengthnorm di --kmax 1 --wmax 1.5 --panel-label "(b)"
+standard_reports
+finish

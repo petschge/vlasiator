@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test7_ionBernstein_tierU_dx60
+#SBATCH --time=1-01:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# K7, first run (w_pe dt = 11.6, theta = 1/2): stops at W_ci t ~ 34, E_x, E_y grow at 0.25 W_ci (Sec. sec:k7).
+# Size: 194 cells, 110744 steps, about 4610 velocity blocks per cell (all species); estimated 8.2 node-hours
+# of Vlasov work, 14.7 h on 1 node(s) with output, plus about 1.0 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test7_ionBernstein_tierU_dx60 hydrogen_test7_ionBernstein_tierU_dx60
+run_vlasiator
+python3 "$WP/analysis/mode_growth.py" . --wpe 1.0e9 --wci 1.1675e5 > plots/mode_growth.txt 2>&1
+disp ibw --freqnorm Wci --lengthnorm ri --wmax 12 --ion-bernstein
+standard_reports
+finish
