@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH --job-name=landau_compare
+#SBATCH --time=1:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# Fig. fig:landau: field energy of the four Landau runs and fitted damping rates.
+# Analysis only; rerun.sh submits it after the runs it reads.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+analysis_dir landau_compare
+python3 "$SRC/projects/LandauDamping/compare_landau_damping.py" "$RUNS/landau_damping_theta_0.5_1" "$RUNS/landau_damping_theta_0.5_wo" "$RUNS/landau_damping_theta_1.0_1" "$RUNS/landau_damping_theta_1.0_wo" -o plots/landau_comparison.png > plots/landau_comparison.txt 2>&1

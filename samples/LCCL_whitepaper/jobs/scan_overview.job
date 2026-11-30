@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH --job-name=scan_overview
+#SBATCH --time=2:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# Maps of the stability scan and the AP maps (Figs. fig:stability, fig:apmap, fig:apmap-weibel), their tables, and
+# the solver iterations over every scan (Sec. sec:solverconv); rerun.sh submits it after the scans.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+analysis_dir scan_overview
+bash "$WP/analysis/scan_overview.sh" "$RUNS" "$WP" | tee scan_overview.txt

@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test8a_lowfreqLmode_tierC_dx2_theta1
+#SBATCH --time=13:30:00
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# K8a in tier C at 2 lambda_D with theta = 1 (Fig. fig:k8a-tierC, warm-L comparison).
+# Size: 5464 cells, 16000 steps, about 4573 velocity blocks per cell (all species); estimated 14.0 node-hours
+# of Vlasov work, 7.5 h on 2 node(s) with output, plus about 0.5 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test8a_lowfreqLmode_tierC_dx2_theta1 hydrogen_test8a_lowfreqLmode_tierC_dx2_theta1
+run_vlasiator
+disp left --freqnorm Wci --lengthnorm di --kmax 1 --wmax 1.5 --panel-label "(a)"
+disp right --freqnorm Wci --lengthnorm di --kmax 1 --wmax 1.5 --panel-label "(b)"
+python3 "$WP/analysis/mode_fit.py" . > plots/mode_fit_rhoq.txt 2>&1
+standard_reports
+finish

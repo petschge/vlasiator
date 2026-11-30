@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test6_lowfreqRmode_tierC_dx2_consistent
+#SBATCH --time=6:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# As hydrogen_test6_lowfreqRmode_tierC_dx2.cfg with the consistent Gauss correction (todo in Sec. sec:discretedisp: tests in the other K runs).
+# Size: 2732 cells, 4000 steps, about 4573 velocity blocks per cell (all species); estimated 1.7 node-hours
+# of Vlasov work, 2.2 h on 1 node(s) with output, plus about 0.1 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test6_lowfreqRmode_tierC_dx2_consistent hydrogen_test6_lowfreqRmode_tierC_dx2_consistent
+run_vlasiator
+disp whistler --figsize 6.4 4 --freqnorm Wce --lengthnorm de --kmax 1 --wmax 1.5
+standard_reports
+finish

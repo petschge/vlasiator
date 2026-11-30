@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test3_Xmode_tierU_theta0.5_matched_rot10
+#SBATCH --time=2:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# K3, tier U, theta = 1/2, matched, 10-degree substeps, correction of Eq. 45: stops after 760 to 1070 steps, lower-hybrid band at 0.002 w_pe (Sec. sec:coarse15, tier U).
+# Size: 512 cells, 2000 steps, about 4573 velocity blocks per cell (all species); estimated 0.3 node-hours
+# of Vlasov work, 0.8 h on 1 node(s) with output, plus about 0.2 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test3_Xmode_tierU_theta0.5_matched_rot10 hydrogen_test3_Xmode_tierU_theta0.5_matched_rot10
+run_vlasiator
+python3 "$WP/analysis/mode_growth.py" . --wpe 1.0e9 > plots/mode_growth.txt 2>&1
+disp phys --figsize 6.4 4 --freqnorm wpe --lengthnorm lD --kmax 0.0375 --wmax 0.785 --cbrange 14
+standard_reports
+finish

@@ -1,0 +1,18 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test8a_lowfreqLmode_tierU_dx20
+#SBATCH --time=1:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# K8a in tier U: 546 cells of 20 lambda_D, w_pe dt = 4, 1000 steps (todo (2) in Sec. sec:k8).
+# Size: 546 cells, 1000 steps, about 4710 velocity blocks per cell (all species); estimated 0.2 node-hours
+# of Vlasov work, 0.4 h on 1 node(s) with output.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test8a_lowfreqLmode_tierU_dx20 hydrogen_test8a_lowfreqLmode_tierU_dx20
+run_vlasiator
+standard_reports
+finish

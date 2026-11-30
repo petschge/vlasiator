@@ -1,0 +1,18 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test8a_lowfreqLmode_tierC_production
+#SBATCH --time=15:00:00
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# K8a production run in tier C with the K7/K8b settings (todo (1) in Sec. sec:k8).
+# Size: 5464 cells, 16000 steps, about 4710 velocity blocks per cell (all species); estimated 17.3 node-hours
+# of Vlasov work, 9.2 h on 2 node(s) with output.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test8a_lowfreqLmode_tierC_production hydrogen_test8a_lowfreqLmode_tierC_production
+run_vlasiator
+standard_reports
+finish

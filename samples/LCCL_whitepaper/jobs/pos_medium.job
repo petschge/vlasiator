@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=pos_medium
+#SBATCH --time=1:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# Plasma opening switch, medium density on 100 cells: not enough cells (Sec. sec:pos).
+# Size: 104 cells, 349 steps, about 3409 velocity blocks per cell (all species); estimated 0.0 node-hours
+# of Vlasov work, 0.0 h on 1 node(s) with output, plus about 0.1 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run pos_medium pos_medium projects/MultiPeak/pos_electron_maxwellian_x-.dat projects/MultiPeak/pos_ion_maxwellian_x-.dat
+run_vlasiator
+pos_plot 0.026 pos_medium
+standard_reports
+finish

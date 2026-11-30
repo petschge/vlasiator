@@ -1,0 +1,18 @@
+#!/bin/bash
+#SBATCH --job-name=restarttest_K1_tierU_A
+#SBATCH --time=2:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# Restart test, run A: K1 tier U, 2000 steps, recover file at step 1000 (Sec. sec:implementation).
+# Size: 512 cells, 2000 steps, about 4573 velocity blocks per cell (all species); estimated 0.2 node-hours
+# of Vlasov work, 0.6 h on 1 node(s) with output.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run restarttest_K1_tierU_A restarttest_K1_tierU_A
+run_vlasiator
+standard_reports
+finish

@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --job-name=hydrogen_test2_LRmode
+#SBATCH --time=16:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# K2, tier R (Fig. fig:k2, cutoff table): high-frequency L and R modes.
+# Size: 2048 cells, 10400 steps, about 4573 velocity blocks per cell (all species); estimated 3.4 node-hours
+# of Vlasov work, 5.5 h on 1 node(s) with output, plus about 0.9 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run hydrogen_test2_LRmode hydrogen_test2_LRmode
+run_vlasiator
+disp left --figsize 6.4 4 --freqnorm wpe --lengthnorm lD --kmax 0.15 --wmax 8 --cbrange 14 --panel-label "(a)"
+disp right --figsize 6.4 4 --freqnorm wpe --lengthnorm lD --kmax 0.15 --wmax 8 --cbrange 14 --panel-label "(b)"
+cutoffs cutoffs
+standard_reports
+finish

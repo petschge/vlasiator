@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH --job-name=paper_figures
+#SBATCH --time=1:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# The figure files of the white paper under their names in main.tex (figs/), from the run directories; overview
+# figures tiled from their panels. rerun.sh submits it after the core runs and the scan overview.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+analysis_dir paper_figures
+bash "$WP/analysis/paper_figures.sh" "$RUNS" "$WP" | tee paper_figures.txt

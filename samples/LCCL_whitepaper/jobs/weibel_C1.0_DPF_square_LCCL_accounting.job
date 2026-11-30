@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=weibel_C1.0_DPF_square_LCCL_accounting
+#SBATCH --time=3:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=16
+#SBATCH -c 4
+#SBATCH --hint=multithread
+#SBATCH --mem-per-cpu=5G
+#
+# Weibel run with the energy budget (todo in Sec. sec:liu-resolved).
+# Size: 128 cells, 5271 steps, about 27451 velocity blocks per cell (all species); estimated 0.8 node-hours
+# of Vlasov work, 0.9 h on 1 node(s) with output, plus about 0.1 h of analysis.
+. "${WP:?set WP to samples/LCCL_whitepaper, or submit with rerun.sh}/lib.sh"
+
+setup_run weibel_C1.0_DPF_square_LCCL_accounting weibel_C1.0_DPF_square_LCCL_accounting
+run_vlasiator
+weibel_plots
+standard_reports
+finish
